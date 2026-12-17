@@ -151,7 +151,11 @@
     med:  { tier:{ A:'Key', B:'Active', C:'New' }, why:[['reorder due','trial ending','wants samples'], ['new manager'], ['no order yet']],
             kinds:['Family Clinic','Dental','Urgent Care','Surgery Center','Eye Care','Pediatrics','Physical Therapy','Care Home'] },
     home: { tier:{ A:'Gold', B:'Silver', C:'Bronze' }, why:[['open quote','storm damage','asked for a bid'], ['new manager'], ['no job yet']],
-            kinds:['Apartments','Builders','Realty','Storage','Condos','Insurance','Property Care','Hotel'] }
+            kinds:['Apartments','Builders','Realty','Storage','Condos','Insurance','Property Care','Hotel'], met:['Manager','Owner','Front desk','Nobody'] },
+    food: { tier:{ A:'Top', B:'Regular', C:'Small' }, why:[['orders down','new owner','wants menu'], ['new menu'], ['no order yet']],
+            kinds:['Bistro','Market','Cafe','Grill','Bakery','Deli','Kitchen','Pizza'], met:['Owner','Chef','Buyer','Nobody'] },
+    build:{ tier:{ A:'Gold', B:'Silver', C:'Bronze' }, why:[['open quote','price request','big job soon'], ['new project'], ['no account yet']],
+            kinds:['Roofing','Builders','Hardware','Remodeling','Electric','Plumbing','Lumber','Cabinets'], met:['Owner','Buyer','Foreman','Nobody'] }
   };
   var trade = $('trade').value;
   var KIND = / (Neurology|Allergy|GI|Pulmonary|Rheumatology|Immunology|Infectious Disease|Family Medicine)$/;
@@ -171,16 +175,34 @@
     if (text) n.textContent = text;
     return n;
   }
+  // After each check-in the rep answers two questions, as in the app.
+  var asking = 0, met = '', last = '';
+  function ask(li, text, options, next, focus) {
+    var box = node('div', 'ask2'); box.setAttribute('role', 'group'); box.setAttribute('aria-label', text);
+    box.append(node('em', '', text));
+    options.forEach(function (t, i) {
+      var b = node('button', '', t); b.type = 'button';
+      b.addEventListener('click', function () { next(t); });
+      box.append(b);
+      if (focus && i === 0) setTimeout(function () { b.focus({ preventScroll:true }); }, 0);
+    });
+    li.append(box);
+  }
   function list(focus) {
     var ol = $('plist'); ol.textContent = '';
     cur.seq.forEach(function (o, i) {
       var li = node('li', i < at_ ? 'past' : i === at_ ? 'next' : ''), d = node('div');
       li.append(node('b', '', i < at_ ? '\u2713' : String(i + 1)), d);
       d.append(node('strong', '', label(o)), node('span', '', i < at_ ? 'Visited, at the address' : why(o)));
-      if (i === at_) {
+      if (i === at_ && asking === 1) ask(li, 'Who did you meet?', TRADES[trade].met || ['Doctor','Manager','Front desk','Nobody'], function (t) { met = t; asking = 2; list(true); }, focus);
+      else if (i === at_ && asking === 2) ask(li, 'How did it go?', ['Good','OK','Poor'], function (t) {
+        last = label(o) + ', ' + (met === 'Nobody' ? 'met nobody' : 'met the ' + met.toLowerCase()) + ', went ' + { Good:'well', OK:'OK', Poor:'poorly' }[t];
+        asking = 0; at_++; list(true);
+      }, focus);
+      else if (i === at_) {
         var b = node('button', 'btn', "I'm here"); b.type = 'button';
         b.setAttribute('aria-label', "I'm here, at " + label(o));
-        b.addEventListener('click', function () { at_++; list(true); });
+        b.addEventListener('click', function () { asking = 1; list(true); });
         li.append(b);
         if (focus) setTimeout(function () { b.focus({ preventScroll:true }); }, 0);
       }
@@ -190,7 +212,7 @@
     });
     $('fplan').textContent = cur.seq.length; $('fdone').textContent = at_;
     $('fmiles').textContent = Math.round(cur.d * UNITS_TO_MILES);
-    $('last').textContent = at_ ? 'Latest visit: ' + label(cur.seq[at_ - 1]) : 'Nobody visited yet today';
+    $('last').textContent = asking ? label(cur.seq[at_]) + ', rep is there now' : at_ ? last : 'Nobody visited yet today';
     if (at_ === cur.seq.length) {
       $('pstat').textContent = 'All ' + at_ + ' visited';
       $('pnext').className = 'btn';
@@ -216,7 +238,7 @@
       var g = el('g', { 'class':'pin', transform:'translate(' + o.x + ' ' + o.y + ')' }, gPins);
       el('circle', { r:15 }, g); el('text', { y:5.5 }, g).textContent = i + 1;
     });
-    at_ = 0; list();
+    at_ = 0; asking = 0; list();
     $('pday').textContent = DAYS[day];
     $('pstat').textContent = count + ' stops, ' + Math.round(cur.d * UNITS_TO_MILES) + ' miles';
     $('pnext').textContent = day < 4 ? 'Plan ' + DAYS[day + 1] : 'Start over';

@@ -4,14 +4,14 @@
 Run it after changing anything in src/, then commit public/ too:
     python3 build.py
 """
-import html, pathlib
+import html, pathlib, re
 
 SITE = 'https://routeboardapp.com'
 ORDER = ['made-to-fit', 'reps-day', 'for-owners', 'pricing', 'questions', 'about']
 ROOT = pathlib.Path(__file__).parent
 CTA = '''<section class="contact"><div class="wrap">
-  <h2>Tell us how you sell</h2>
-  <p>Send us what you sell, your area and how many reps you have. We'll show you what your version could look like.</p>
+  <h2>Tell us what you want built</h2>
+  <p>We'll show you a demo and send you a quote.</p>
   <a class="btn light" href="/contact/">Ask for a demo</a>
 </div></section>
 '''
@@ -36,6 +36,7 @@ for name, (meta, body) in pages.items():
         'script': '<script src="/map.js" defer></script>' if 'id="map"' in body else '',
     }.items():
         out = out.replace('{{%s}}' % key, value)
+    out = re.sub(r'[ \t]*<!--.*?-->\n?', '', out, flags=re.S)  # notes stay in src/
     path = meta['path']
     target = ROOT / 'public' / (path.strip('/') + '/index.html' if path.endswith('/') and path != '/' else 'index.html' if path == '/' else path.strip('/'))
     target.parent.mkdir(parents=True, exist_ok=True)
