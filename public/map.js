@@ -1,5 +1,5 @@
 /* The hero map. A made-up county, planned for real in the browser: score the
-   offices, pick the best area, fill the day, then find a short driving order
+   stops, pick the best area, fill the day, then find a short driving order
    along the roads. It is a simplified version of what the product does. */
 (function () {
   var svg = document.getElementById('map');
@@ -148,8 +148,26 @@
   var $ = function (id) { return document.getElementById(id); };
   function why(o) {
     var over = o.days - CAD[o.tier];
-    return 'Tier ' + o.tier + ', ' + (over > 0 ? over + (over === 1 ? ' day' : ' days') + ' overdue' : over === 0 ? 'due today' : 'due in ' + -over + (over === -1 ? ' day' : ' days')) +
-      ', ' + o.to;
+    return TRADES[trade].tier[o.tier] + ', ' + (over > 0 ? over + (over === 1 ? ' day' : ' days') + ' overdue' : over === 0 ? 'due today' : 'due in ' + -over + (over === -1 ? ' day' : ' days')) +
+      ', ' + reason(o);
+  }
+  // The same map in each business's own words.
+  var TRADES = {
+    food: { tier:{ A:'Top', B:'Regular', C:'Small' }, why:[['orders down','new owner','wants samples'], ['new menu'], ['no order yet']],
+            kinds:['Bistro','Market','Cafe','Grill','Bakery','Deli','Kitchen','Pizza'] },
+    build:{ tier:{ A:'Gold', B:'Silver', C:'Bronze' }, why:[['open quote','price request','big job soon'], ['new project'], ['no account yet']],
+            kinds:['Roofing','Builders','Hardware','Remodeling','Electric','Plumbing','Lumber','Cabinets'] },
+    med:  { tier:{ A:'Tier A', B:'Tier B', C:'Tier C' }, why:[['uses a rival','new doctor','two suppliers'], ['uses a hospital'], ['in-house']] }
+  };
+  var trade = $('trade').value;
+  var KIND = / (Neurology|Allergy|GI|Pulmonary|Rheumatology|Immunology|Infectious Disease|Family Medicine)$/;
+  function label(o) {
+    var k = TRADES[trade].kinds;
+    return k ? o.name.replace(KIND, '') + ' ' + k[OFF.indexOf(o) % k.length] : o.name;
+  }
+  function reason(o) {
+    var r = TRADES[trade].why[[P, H, X].indexOf(o.to)];
+    return r[OFF.indexOf(o) % r.length];
   }
   function hot(i, on) {
     $('plist').children[i].classList.toggle('hot', on);
@@ -175,7 +193,7 @@
       el('circle', { r:14.5 }, g); el('text', { y:6 }, g).textContent = i + 1;
       var li = document.createElement('li'), b = document.createElement('b'), d = document.createElement('div'),
           s = document.createElement('strong'), w = document.createElement('span');
-      b.textContent = i + 1; s.textContent = o.name; w.textContent = why(o);
+      b.textContent = i + 1; s.textContent = label(o); w.textContent = why(o);
       d.append(s, w); li.append(b, d); $('plist').append(li);
       [li, g].forEach(function (n) {
         n.addEventListener('mouseenter', function () { hot(i, true); });
@@ -200,6 +218,7 @@
   document.querySelectorAll('input[name=n]').forEach(function (r) {
     r.addEventListener('change', function () { count = +r.value; draw(); });
   });
+  $('trade').addEventListener('change', function () { trade = this.value; reset(); draw(); });
   count = +(document.querySelector('input[name=n]:checked') || { value:5 }).value;
   draw();
 })();

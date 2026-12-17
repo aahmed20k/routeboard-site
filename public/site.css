@@ -37,6 +37,9 @@ section[id]{scroll-margin-top:24px}
 .mapwrap{position:absolute;top:0;bottom:0;right:0;left:calc(var(--edge) + 325px)}
 #map{width:100%;height:100%;display:block;overflow:hidden}
 .planner{position:relative;z-index:2;grid-column:3;background:#fff;border-radius:14px;padding:22px 18px 16px;box-shadow:0 18px 50px -18px rgba(22,48,74,.45)}
+.trade{display:block;font-size:15px;color:var(--soft);margin-bottom:14px}
+.trade select{display:block;width:100%;margin-top:3px;font:700 17px Overpass,system-ui,sans-serif;color:var(--ink);padding:10px 36px 7px 12px;border:2px solid var(--line);border-radius:8px;cursor:pointer;appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%231D4ED8' stroke-width='2.5'/%3E%3C/svg%3E") no-repeat right 14px center}
+.trade select:hover{border-color:var(--route)}
 .phead{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
 .phead h2{font-size:28px}
 .phead p{font-size:16px;color:var(--soft);font-variant-numeric:tabular-nums}
@@ -68,8 +71,14 @@ fieldset input:focus-visible+span{outline:3px solid var(--route);outline-offset:
 #map .pin text{fill:#fff;font:700 16px Overpass,sans-serif;text-anchor:middle}
 #map .pin.hot circle{fill:var(--sun)}#map .pin.hot text{fill:var(--ink)}
 
-.day,.why,.owners,.limits,.pricing,.faq,.contact{padding:112px var(--edge)}
+.fit,.day,.why,.owners,.limits,.pricing,.faq,.contact{padding:112px var(--edge)}
 .lead{margin-top:14px;font-size:20px;color:var(--soft)}
+.fit .lead{max-width:35em}
+.fit+.day{padding-top:0}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:56px;margin-top:48px;counter-reset:s}
+.steps li{counter-increment:s}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:36px;height:36px;padding-top:4px;border-radius:50%;background:var(--route);color:#fff;font-weight:700;margin-bottom:16px}
+.steps p{margin-top:8px;color:var(--soft)}
 /* A drawn road: the centre line runs past every time of day. */
 .road{margin-top:56px;position:relative}
 .road::before{content:"";position:absolute;left:92px;top:0;bottom:0;width:26px;border-radius:13px;background:linear-gradient(var(--sun),var(--sun)) center/3px 100% no-repeat,#3C5268;-webkit-mask:none}
@@ -142,7 +151,7 @@ footer{padding:30px var(--edge);display:flex;justify-content:space-between;font-
 @media(max-width:820px){.top nav{display:none}.signin{margin-left:auto}}
 @media(max-width:640px){
   body{font-size:17px}
-  .day,.why,.owners,.limits,.pricing,.contact{padding-top:76px;padding-bottom:76px}
+  .fit,.day,.why,.owners,.limits,.pricing,.contact{padding-top:76px;padding-bottom:76px}
   .faq{padding-bottom:76px}
   .planner{padding:18px 16px 14px}
   .road{margin-top:30px}
@@ -152,6 +161,6 @@ footer{padding:30px var(--edge);display:flex;justify-content:space-between;font-
   .road time{text-align:left;font-size:18px;color:var(--soft)}
   .bit{grid-column:1;margin-top:8px;max-width:none}
   .why dl>div{grid-template-columns:1fr;gap:4px}
-  .three{grid-template-columns:1fr;gap:30px}
+  .three,.steps{grid-template-columns:1fr;gap:30px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}

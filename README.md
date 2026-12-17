@@ -7,7 +7,7 @@ Plain HTML, CSS and JavaScript. No build step.
 
 - `public/index.html`: all the words on the page
 - `public/site.css`: the styling
-- `public/map.js`: the sample day planner in the hero (made-up county and offices)
+- `public/map.js`: the sample day planner in the hero (made-up county, shown for three kinds of business)
 
 ## Render settings
 
