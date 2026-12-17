@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Route Board: daily routes for healthcare field reps</title>
+<meta name="description" content="Route Board tells a healthcare field rep which physician offices to visit today, in what order and why, then keeps a record of every visit.">
+<meta name="theme-color" content="#CBE1EA">
+<meta property="og:title" content="Route Board">
+<meta property="og:description" content="Know which offices to visit today, and why.">
+<meta property="og:type" content="website">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/overpass.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <a class="logo" href="/" aria-label="Route Board home">Route<i></i>Board</a>
+  <nav aria-label="Main">
+    <a href="#day">How it works</a>
+    <a href="#owners">For owners</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#questions">Questions</a>
+  </nav>
+  <a class="signin" href="https://app.routeboardapp.com">Sign in</a>
+</header>
+
+<main id="main">
+
+<section class="hero" aria-label="Introduction">
+  <div class="pitch">
+    <h1>Know which offices to visit today, and why.</h1>
+    <p>Route Board plans a healthcare field rep's day around the physician offices most worth seeing, then keeps a record of every visit.</p>
+    <a class="btn" href="#contact">Ask for a demo</a>
+  </div>
+
+  <div class="mapwrap">
+    <svg id="map" role="img" aria-label="Map of a made-up county with the planned route drawn between offices"></svg>
+  </div>
+
+  <div class="planner" id="planner">
+    <div class="phead">
+      <h2 id="pday">Monday</h2>
+      <p id="pstat" aria-live="polite"></p>
+    </div>
+    <ol id="plist"></ol>
+    <div class="pfoot">
+      <button class="btn" id="pnext" type="button">Plan Tuesday</button>
+      <fieldset>
+        <legend>Stops a day</legend>
+        <label><input type="radio" name="n" value="4"><span>4</span></label>
+        <label><input type="radio" name="n" value="5" checked><span>5</span></label>
+        <label><input type="radio" name="n" value="6"><span>6</span></label>
+      </fieldset>
+    </div>
+    <p class="fine">Try it. The county and its offices are made up.</p>
+    <noscript><p class="fine">Turn on JavaScript to see a sample day planned.</p></noscript>
+  </div>
+</section>
+
+<section class="day" id="day">
+  <h2>One rep, one day</h2>
+  <p class="lead">The rep opens Route Board in their phone's browser. There is nothing to install.</p>
+
+  <ol class="road">
+    <li>
+      <time>8:02</time>
+      <div><h3>The route is ready</h3>
+      <p>Offices are grouped so the rep parks in one area instead of crossing the county twice. Booked appointments keep their times.</p></div>
+      <div class="bit"><strong>Millbrook Neurology</strong><span>Tier A, 11 days overdue</span><span>4 prescribers on your lines</span><span class="act">Start driving here</span></div>
+    </li>
+    <li>
+      <time>8:31</time>
+      <div><h3>They check in at the door</h3>
+      <p>The phone's location is compared with the office address. A check-in with no location still counts, but it is marked so nobody mistakes it for a confirmed one.</p></div>
+      <div class="bit"><strong class="ok">Arrived, 32 m from the address</strong><span>Ask for Renee at the front desk</span><span>Best time is before 10</span></div>
+    </li>
+    <li>
+      <time>8:54</time>
+      <div><h3>They answer a few questions in the car</h3>
+      <p>Who they met, how it went, what they couldn't answer and what happens next. It takes about as long as finding the keys.</p></div>
+      <div class="bit"><span>Who did you get in front of?</span><span class="picks"><b>Prescriber</b><b class="on">Coordinator</b><b>Front desk</b><b>Nobody</b></span></div>
+    </li>
+    <li>
+      <time>10:40</time>
+      <div><h3>The day changes and the route keeps up</h3>
+      <p>If the door says reps are seen from one to two, the stop goes back on today's list with that time and a note. Nothing is lost and it doesn't count against the rep.</p></div>
+      <div class="bit"><strong>Carrow Rheumatology</strong><span class="act quiet">Come back at 1:00 pm</span></div>
+    </li>
+  </ol>
+</section>
+
+<section class="why">
+  <div>
+    <h2>A ranking your rep can argue with</h2>
+    <p>Every office gets a score from a plain formula. The reasons are shown beside the stop, and you can change how much each one counts.</p>
+  </div>
+  <dl>
+    <div><dt>How important the office is</dt><dd>You set the tier, and how often each tier should be seen.</dd></div>
+    <div><dt>How overdue the visit is</dt><dd>An office climbs the list as its last visit gets older.</dd></div>
+    <div><dt>Who prescribes what you provide</dt><dd>A few busy prescribers can outrank a large group that rarely orders.</dd></div>
+    <div><dt>Where they send referrals now</dt><dd>Business you can realistically win ranks above business locked in elsewhere.</dd></div>
+  </dl>
+</section>
+
+<section class="owners" id="owners">
+  <div class="ohead">
+    <h2>Owners see what happened without asking</h2>
+    <p>A visit logged at two o'clock is on your screen at two o'clock.</p>
+  </div>
+  <div class="tablewrap" tabindex="0" role="region" aria-label="Sample visit log">
+    <table>
+      <caption>Sample visit log</caption>
+      <thead><tr><th scope="col">Time</th><th scope="col">Office</th><th scope="col">Met</th><th scope="col">Check-in</th><th scope="col">Next step</th></tr></thead>
+      <tbody>
+        <tr><td>8:31</td><td>Millbrook Neurology</td><td>Coordinator</td><td class="ok">At the address, 32 m</td><td>Send the referral form</td></tr>
+        <tr><td>9:20</td><td>Mill Street Allergy</td><td>Prescriber</td><td class="ok">At the address, 18 m</td><td>Back in two weeks</td></tr>
+        <tr><td>10:05</td><td>Northgate GI</td><td>Nobody</td><td class="warn">No location recorded</td><td>Call to book a time</td></tr>
+        <tr><td>1:04</td><td>Carrow Rheumatology</td><td>Office manager</td><td class="ok">At the address, 41 m</td><td>Lunch on the 14th</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ul class="three">
+    <li><h3>Day replay</h3><p>The whole day in order: the drives, the time inside each office and the notes from each visit.</p></li>
+    <li><h3>Follow-ups</h3><p>One list of every call-back, booked visit and promise, with a name on each.</p></li>
+    <li><h3>Mileage</h3><p>Miles by person and by day, ready to download for reimbursement.</p></li>
+  </ul>
+</section>
+
+<section class="limits">
+  <h2>What it leaves alone</h2>
+  <div>
+    <h3>Patients</h3>
+    <p>Route Board is not built to hold patient information. It keeps prescriber names, office addresses and visit notes, and it tells reps to leave patient details out.</p>
+  </div>
+  <div>
+    <h3>Your rep's time off the clock</h3>
+    <p>Location is read only while the route is open on the phone. The trail of where they drove is deleted after 30 days.</p>
+  </div>
+</section>
+
+<section class="pricing" id="pricing">
+  <div>
+    <h2>$149 a month for each location</h2>
+    <p>Invoiced monthly and paid by bank transfer. Sales tax is added where it applies.</p>
+    <a class="btn" href="#contact">Ask for a demo</a>
+  </div>
+  <ul>
+    <li>Route planning, check-ins and visit notes</li>
+    <li>Owner dashboard, day replay and follow-ups</li>
+    <li>Call lists for whoever phones the offices</li>
+    <li>Mileage log and spreadsheet downloads</li>
+    <li>Optional one-time setup, $300</li>
+  </ul>
+</section>
+
+<section class="faq" id="questions">
+  <h2>Questions</h2>
+  <div>
+    <details><summary>Who is it for?</summary><p>Healthcare businesses whose reps visit physician offices to earn referrals. It was designed around infusion pharmacy sales, where a short list of prescribers matters a great deal.</p></details>
+    <details><summary>Where does the list of offices come from?</summary><p>From you. Upload the spreadsheet you already use and Route Board reads the offices, prescribers and addresses from it. You can add or correct offices by hand at any time.</p></details>
+    <details><summary>Can I plan more than one day?</summary><p>Yes. You can lay out weeks at a time, set a repeating rotation and mark days off.</p></details>
+    <details><summary>Does the rep need a special phone?</summary><p>No. It runs in the browser on an iPhone or Android phone, and on a computer.</p></details>
+    <details><summary>Who makes it?</summary><p>Routeboard LLC, an independent software company in Ohio.</p></details>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <h2>See it with your own offices</h2>
+  <p>Send us your area and how many reps you have. We'll set up a time to show you a week of routes.</p>
+  <!-- TODO before launch: replace this span with the real address, e.g.
+       <a class="mail" href="mailto:NAME@DOMAIN">NAME@DOMAIN</a> -->
+  <span class="mail todo">Email address goes here</span>
+</section>
+
+</main>
+
+<footer>
+  <span>© 2026 Routeboard LLC</span>
+  <a href="https://app.routeboardapp.com">Sign in</a>
+</footer>
+<script src="/map.js" defer></script>
+</body>
+</html>
