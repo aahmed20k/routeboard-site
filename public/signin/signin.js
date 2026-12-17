@@ -7,6 +7,7 @@
   var form = document.getElementById('door'), box = document.getElementById('co'),
       err = document.getElementById('err'), btn = form.querySelector('button');
   try { box.value = localStorage.getItem('company') || ''; } catch (e) {}
+  box.select(); // so typing replaces a remembered name
 
   // "Acme Supply", "acme-supply.routeboardapp.com" and "ACMESUPPLY" all work.
   function clean(v) {
@@ -15,7 +16,7 @@
     return v.replace(/[^a-z0-9]/g, '');
   }
   function fail(text) {
-    err.textContent = text; btn.disabled = false; btn.textContent = 'Continue'; box.focus();
+    err.textContent = text; btn.disabled = false; btn.textContent = 'Continue'; box.focus(); box.select();
   }
   form.addEventListener('submit', function (ev) {
     ev.preventDefault();
