@@ -6,11 +6,15 @@ in a separate repo. Each customer has its own address, NAME.routeboardapp.com.
 `public/signin/` asks which company a person is with and sends them to its address. It
 holds no list of customers, because anyone can read it.
 
-Plain HTML, CSS and JavaScript. No build step.
+Plain HTML, CSS and JavaScript. Each tab is its own page.
 
-- `public/index.html`: all the words on the page
+- `src/pages/`: the words on each page, with its title and description at the top
+- `src/layout.html`: the header, menu and footer every page shares
 - `public/site.css`: the styling
-- `public/map.js`: the sample day planner in the hero (made-up county, shown for three kinds of business)
+- `public/map.js`: the sample day on the home page (made-up county, three kinds of business)
+
+After changing anything in `src/`, run `python3 build.py` and commit `public/` as well.
+That also rewrites `sitemap.xml`, the list of pages for Google.
 
 ## Render settings
 
@@ -21,7 +25,8 @@ New > Static Site, then pick this repo.
 
 ## Before launch
 
-- Replace "Email address goes here" in `public/index.html`
+- Replace "Email address goes here" in `src/pages/contact.html`, then run `python3 build.py`
+- After the domain moves: add the site in Google Search Console and submit `sitemap.xml`
 - Check `/signin/` sends people to a working customer address
 
 ## Look at it locally

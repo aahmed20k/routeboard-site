@@ -1,0 +1,47 @@
+#!/usr/bin/env python3
+"""Puts src/pages/*.html into src/layout.html and writes the site to public/.
+
+Run it after changing anything in src/, then commit public/ too:
+    python3 build.py
+"""
+import html, pathlib
+
+SITE = 'https://routeboardapp.com'
+ORDER = ['made-to-fit', 'reps-day', 'for-owners', 'pricing', 'questions']
+ROOT = pathlib.Path(__file__).parent
+CTA = '''<section class="contact"><div class="wrap">
+  <h2>Tell us how you sell</h2>
+  <p>Send us what you sell, your area and how many reps you have. We'll show you what your version could look like.</p>
+  <a class="btn light" href="/contact/">Ask for a demo</a>
+</div></section>
+'''
+
+pages = {}
+for f in sorted((ROOT / 'src/pages').glob('*.html')):
+    head, body = f.read_text().split('\n---\n', 1)
+    meta = dict(line.split(': ', 1) for line in head.splitlines())
+    pages[f.stem] = (meta, body.strip())
+
+layout = (ROOT / 'src/layout.html').read_text()
+logo = (ROOT / 'src/logo.html').read_text().strip()
+urls = []
+for name, (meta, body) in pages.items():
+    nav = '\n'.join('    <a href="%s"%s>%s</a>' % (pages[n][0]['path'], ' aria-current="page"' if n == name else '', pages[n][0]['nav']) for n in ORDER)
+    hidden = 'noindex' in meta
+    out = layout
+    for key, value in {
+        'title': html.escape(meta['title']), 'description': html.escape(meta['description']),
+        'robots': '<meta name="robots" content="noindex">' if hidden else '<link rel="canonical" href="%s%s">\n<meta property="og:url" content="%s%s">' % (SITE, meta['path'], SITE, meta['path']),
+        'logo': logo, 'nav': nav, 'body': body, 'cta': '' if meta.get('cta') == 'no' else CTA,
+        'script': '<script src="/map.js" defer></script>' if 'id="map"' in body else '',
+    }.items():
+        out = out.replace('{{%s}}' % key, value)
+    path = meta['path']
+    target = ROOT / 'public' / (path.strip('/') + '/index.html' if path.endswith('/') and path != '/' else 'index.html' if path == '/' else path.strip('/'))
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(out)
+    if not hidden:
+        urls.append(SITE + path)
+(ROOT / 'public/sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join('  <url><loc>%s</loc></url>\n' % u for u in sorted(urls, key=len)) + '</urlset>\n')
+(ROOT / 'public/robots.txt').write_text('User-agent: *\nAllow: /\n\nSitemap: %s/sitemap.xml\n' % SITE)
+print('Built', len(pages), 'pages')

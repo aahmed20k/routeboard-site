@@ -3,12 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Route Board: a routing app built around how you sell</title>
-<meta name="description" content="Route Board plans your sales reps' days and records every visit. We fit it to your customers, your rules and your words, whatever you sell.">
+<title>Route Board: a sales route planning app built around how you sell</title>
+<meta name="description" content="Route Board plans your sales reps&#x27; days and records every visit. We fit it to your customers, your rules and your words, whatever you sell.">
+<link rel="canonical" href="https://routeboardapp.com/">
+<meta property="og:url" content="https://routeboardapp.com/">
 <meta name="theme-color" content="#EDF3FF">
-<meta property="og:title" content="Route Board">
-<meta property="og:description" content="A routing app built around how you sell.">
+<meta property="og:title" content="Route Board: a sales route planning app built around how you sell">
+<meta property="og:description" content="Route Board plans your sales reps&#x27; days and records every visit. We fit it to your customers, your rules and your words, whatever you sell.">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="Route Board">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/site.css">
@@ -19,14 +22,26 @@
 <header class="top wrap">
   <a class="logo" href="/" aria-label="Route Board home"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M6 18C6 10 22 18 22 10" stroke="#13201A" stroke-width="2.5" fill="none" stroke-dasharray="3 3"/><circle cx="6" cy="22" r="4" fill="#1F6B45"/><circle cx="22" cy="6" r="4" fill="#13201A"/></svg>Route Board</a>
   <nav aria-label="Main">
-    <a href="#fit">Made to fit</a>
-    <a href="#day">A rep's day</a>
-    <a href="#owners">For owners</a>
-    <a href="#pricing">Pricing</a>
-    <a href="#questions">Questions</a>
+    <a href="/made-to-fit/">Made to fit</a>
+    <a href="/reps-day/">A rep's day</a>
+    <a href="/for-owners/">For owners</a>
+    <a href="/pricing/">Pricing</a>
+    <a href="/questions/">Questions</a>
     <a href="/signin/">Sign in</a>
   </nav>
-  <a class="btn dark" href="#contact">Ask for a demo</a>
+  <a class="btn dark" href="/contact/">Ask for a demo</a>
+  <details class="menu">
+    <summary>Menu</summary>
+    <nav aria-label="Main, small screens">
+    <a href="/made-to-fit/">Made to fit</a>
+    <a href="/reps-day/">A rep's day</a>
+    <a href="/for-owners/">For owners</a>
+    <a href="/pricing/">Pricing</a>
+    <a href="/questions/">Questions</a>
+    <a href="/signin/">Sign in</a>
+    <a href="/contact/">Ask for a demo</a>
+    </nav>
+  </details>
 </header>
 
 <main id="main">
@@ -35,7 +50,7 @@
   <div class="pitch">
     <h1>A routing app built around how you sell.</h1>
     <p>Route Board plans your reps' days and records every visit. We fit it to your customers, your rules and your words, whatever you sell.</p>
-    <div class="ctas"><a class="btn" href="#contact">Ask for a demo</a><a class="btn ghost" href="#fit">See how it fits</a></div>
+    <div class="ctas"><a class="btn" href="/contact/">Ask for a demo</a><a class="btn ghost" href="/made-to-fit/">See how it fits</a></div>
   </div>
 
   <div class="stage">
@@ -81,7 +96,7 @@
   </div>
 </section>
 
-<section class="fit wrap" id="fit">
+<section class="fit wrap">
   <h2>Built for your sales team</h2>
   <p class="lead">Every sales team decides who to visit in its own way. We start from a working app and shape it to match yours.</p>
   <ol class="steps">
@@ -89,128 +104,36 @@
     <li><h3>We build your version</h3><p>We load your customer list, set your rules and change the screens to use the words your team already uses.</p></li>
     <li><h3>Your reps use it and we adjust</h3><p>The first weeks on the road show what needs to change. Tell us, and we change it.</p></li>
   </ol>
+  <p class="more"><a class="btn ghost" href="/made-to-fit/">See what we shape</a></p>
 </section>
 
-<section class="why wrap">
-  <h2>What we shape to your business</h2>
-  <ul class="cards">
-    <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z M9 10l2 2 4-4"/></svg><div><h3>Who is worth a visit</h3><p>Size, how overdue they are, who they buy from now, or whatever else you weigh. You decide what counts and how much.</p></div></li>
-    <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z M9 3v15 M15 6v15"/></svg><div><h3>How the days are laid out</h3><p>Your territories, how often each customer is seen, stops per day, repeating rotations and days off.</p></div></li>
-    <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v12H8l-4 4z M8 9h8 M8 12h5"/></svg><div><h3>What reps see and say</h3><p>Your names for things, your talking points and your questions after each visit.</p></div></li>
-    <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10 M10 20V4 M16 20v-7 M21 20H3"/></svg><div><h3>What comes back to you</h3><p>The follow-ups, figures and downloads you actually use.</p></div></li>
+<section class="doors wrap">
+  <h2>Take a closer look</h2>
+  <ul>
+    <li><a href="/reps-day/"><h3>A rep's day</h3><p>From the first route of the morning to the last note in the car.</p></a></li>
+    <li><a href="/for-owners/"><h3>For owners</h3><p>Who was visited, what was said and what needs doing next.</p></a></li>
+    <li><a href="/pricing/"><h3>Pricing</h3><p>From $149 a month for each location, covering the whole team.</p></a></li>
   </ul>
 </section>
 
-<section class="day" id="day"><div class="wrap">
-  <h2>One rep, one day</h2>
-  <p class="lead">The rep opens Route Board in their phone's browser. There is nothing to install.</p>
-
-  <ol class="road">
-    <li>
-      <time>8:02</time>
-      <div><h3>The route is ready</h3>
-      <p>Stops are grouped so the rep works one area instead of crossing the county twice. Booked appointments keep their times.</p></div>
-      <div class="bit"><strong>Millbrook Family Clinic</strong><span>Top account, 11 days late</span><span>Asked for a price list last time</span><span class="act">Start driving here</span></div>
-    </li>
-    <li>
-      <time>8:31</time>
-      <div><h3>They check in at the door</h3>
-      <p>The phone's location is compared with the customer's address. A check-in with no location still counts, but it is marked so nobody mistakes it for a confirmed one.</p></div>
-      <div class="bit"><strong class="ok">Arrived, 32 m from the address</strong><span>Ask for Renee at the front desk</span><span>Best time is before 10</span></div>
-    </li>
-    <li>
-      <time>8:54</time>
-      <div><h3>They answer your questions in the car</h3>
-      <p>Who they met, how it went, what they couldn't answer and what happens next. It takes about as long as finding the keys.</p></div>
-      <div class="bit"><span>Who did you get in front of?</span><span class="picks"><b>Doctor</b><b class="on">Office manager</b><b>Front desk</b><b>Nobody</b></span></div>
-    </li>
-    <li>
-      <time>10:40</time>
-      <div><h3>The day changes and the route keeps up</h3>
-      <p>If the right person is only in from one to two, the stop goes back on today's list with that time and a note. Nothing is lost and it doesn't count against the rep.</p></div>
-      <div class="bit"><strong>Carrow Builders</strong><span class="act quiet">Come back at 1:00 pm</span></div>
-    </li>
-  </ol>
-</div></section>
-
-<section class="owners wrap" id="owners">
-  <div class="ohead">
-    <h2>Owners see what happened without asking</h2>
-    <p>A visit logged at two o'clock is on your screen at two o'clock.</p>
-  </div>
-  <div class="tablewrap" tabindex="0" role="region" aria-label="Sample visit log">
-    <table>
-      <caption>Sample visit log</caption>
-      <thead><tr><th scope="col">Time</th><th scope="col">Customer</th><th scope="col">Met</th><th scope="col">Check-in</th><th scope="col">Next step</th></tr></thead>
-      <tbody>
-        <tr><td>8:31</td><td>Millbrook Family Clinic</td><td>Office manager</td><td class="ok">At the address, 32 m</td><td>Send the price list</td></tr>
-        <tr><td>9:20</td><td>Mill Street Apartments</td><td>Owner</td><td class="ok">At the address, 18 m</td><td>Back in two weeks</td></tr>
-        <tr><td>10:05</td><td>Northgate Eye Care</td><td>Nobody</td><td class="warn">No location recorded</td><td>Call to book a time</td></tr>
-        <tr><td>1:04</td><td>Carrow Builders</td><td>Manager</td><td class="ok">At the address, 41 m</td><td>Lunch on the 14th</td></tr>
-      </tbody>
-    </table>
-  </div>
-  <ul class="three">
-    <li><h3>Day replay</h3><p>The whole day in order: the drives, the time at each stop and the notes from each visit.</p></li>
-    <li><h3>Follow-ups</h3><p>One list of every call-back, booked visit and promise, with a name on each.</p></li>
-    <li><h3>Mileage</h3><p>Miles by person and by day, ready to download for reimbursement.</p></li>
-  </ul>
-</section>
-
-<section class="limits"><div class="wrap">
-  <h2>What it leaves alone</h2>
-  <div>
-    <h3>Sensitive personal records</h3>
-    <p>Route Board keeps business names, contacts, addresses and visit notes. It is not built to hold patient records or anything like them.</p>
-  </div>
-  <div>
-    <h3>Your rep's time off the clock</h3>
-    <p>Location is read only while the route is open on the phone. The trail of where they drove is deleted after 30 days.</p>
-  </div>
-</div></section>
-
-<section class="pricing" id="pricing"><div class="wrap">
-  <div>
-    <h2>Simple pricing</h2>
-    <p>One price covers owners, managers, reps and whoever makes the calls. If your business needs something built from scratch, we quote it before we start.</p>
-  </div>
-  <div class="price">
-    <p class="amt"><span>From</span> $149 <span>a month for each location</span></p>
-    <ul>
-      <li>Route planning, check-ins and visit notes</li>
-      <li>Owner dashboard, day replay and follow-ups</li>
-      <li>Call lists for whoever phones your customers</li>
-      <li>Mileage log and spreadsheet downloads</li>
-    </ul>
-    <p class="small">Optional one-time setup, $300. Sales tax is added where it applies.</p>
-    <a class="btn dark" href="#contact">Start with a demo</a>
-  </div>
-</div></section>
-
-<section class="faq wrap" id="questions">
-  <h2>Questions</h2>
-  <div>
-    <details><summary>What kinds of business is it for?</summary><p>Any business with people who visit customers in person: infusion and specialty pharmacies, medical sales teams, trades and home services, suppliers and more. If your reps drive to see people, we can fit it to you.</p></details>
-    <details><summary>How custom is it?</summary><p>The core is already built and working: routes, check-ins, visit notes and reports. We shape the rules, wording and screens on top of it, so you don't pay for an app from zero or wait for one.</p></details>
-    <details><summary>Where does the customer list come from?</summary><p>From you. We load the spreadsheet you already use, and your team can add or correct customers at any time.</p></details>
-    <details><summary>Does the rep need a special phone?</summary><p>No. It runs in the browser on an iPhone or Android phone, and on a computer.</p></details>
-    <details><summary>Who makes it?</summary><p>Routeboard LLC, an independent software company in Ohio.</p></details>
-  </div>
-</section>
-
-<section class="contact" id="contact"><div class="wrap">
+<section class="contact"><div class="wrap">
   <h2>Tell us how you sell</h2>
   <p>Send us what you sell, your area and how many reps you have. We'll show you what your version could look like.</p>
-  <!-- TODO before launch: replace this span with the real address, e.g.
-       <a class="mail" href="mailto:NAME@DOMAIN">NAME@DOMAIN</a> -->
-  <span class="mail todo">Email address goes here</span>
+  <a class="btn light" href="/contact/">Ask for a demo</a>
 </div></section>
 
 </main>
 
 <footer><div class="wrap">
   <span>© 2026 Routeboard LLC</span>
-  <a href="/signin/">Sign in</a>
+  <nav aria-label="Footer">
+    <a href="/made-to-fit/">Made to fit</a>
+    <a href="/reps-day/">A rep's day</a>
+    <a href="/for-owners/">For owners</a>
+    <a href="/pricing/">Pricing</a>
+    <a href="/questions/">Questions</a>
+    <a href="/contact/">Contact</a>
+  </nav>
 </div></footer>
 <script src="/map.js" defer></script>
 </body>

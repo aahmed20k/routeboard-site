@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}}</title>
+<meta name="description" content="{{description}}">
+{{robots}}
+<meta name="theme-color" content="#EDF3FF">
+<meta property="og:title" content="{{title}}">
+<meta property="og:description" content="{{description}}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Route Board">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top wrap">
+  <a class="logo" href="/" aria-label="Route Board home">{{logo}}</a>
+  <nav aria-label="Main">
+{{nav}}
+    <a href="/signin/">Sign in</a>
+  </nav>
+  <a class="btn dark" href="/contact/">Ask for a demo</a>
+  <details class="menu">
+    <summary>Menu</summary>
+    <nav aria-label="Main, small screens">
+{{nav}}
+    <a href="/signin/">Sign in</a>
+    <a href="/contact/">Ask for a demo</a>
+    </nav>
+  </details>
+</header>
+
+<main id="main">
+
+{{body}}
+
+{{cta}}
+</main>
+
+<footer><div class="wrap">
+  <span>© 2026 Routeboard LLC</span>
+  <nav aria-label="Footer">
+{{nav}}
+    <a href="/contact/">Contact</a>
+  </nav>
+</div></footer>
+{{script}}
+</body>
+</html>
