@@ -8,7 +8,7 @@ import html, pathlib, re
 
 SITE = 'https://routeboardapp.com'
 REVIEW = True  # edit mode on the test site. False takes it off every page; then delete public/review.js
-ORDER = ['made-to-fit', 'reps-day', 'for-owners', 'pricing', 'questions', 'about']
+ORDER = ['made-to-fit', 'reps-day', 'for-owners', 'questions', 'about']
 ROOT = pathlib.Path(__file__).parent
 TAG = '<script src="/review.js" defer></script>'
 CTA = '''<section class="contact"><div class="wrap">
