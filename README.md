@@ -23,6 +23,12 @@ New > Static Site, then pick this repo.
 - Build command: leave blank
 - Publish directory: `public`
 
+## Edit mode
+
+The "Edit this site" button on the test address comes from `public/review.js`. It never
+runs on routeboardapp.com. To remove it, set `REVIEW = False` in `build.py`, build, and
+delete `public/review.js`.
+
 ## Before launch
 
 - Replace "Email address goes here" in `src/pages/contact.html`, then run `python3 build.py`

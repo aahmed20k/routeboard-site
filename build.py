@@ -7,8 +7,10 @@ Run it after changing anything in src/, then commit public/ too:
 import html, pathlib, re
 
 SITE = 'https://routeboardapp.com'
+REVIEW = True  # edit mode on the test site. False takes it off every page; then delete public/review.js
 ORDER = ['made-to-fit', 'reps-day', 'for-owners', 'pricing', 'questions', 'about']
 ROOT = pathlib.Path(__file__).parent
+TAG = '<script src="/review.js" defer></script>'
 CTA = '''<section class="contact"><div class="wrap">
   <h2>Tell us what you want built</h2>
   <p>We'll show you a demo and send you a quote.</p>
@@ -33,7 +35,7 @@ for name, (meta, body) in pages.items():
         'title': html.escape(meta['title']), 'description': html.escape(meta['description']),
         'robots': '<meta name="robots" content="noindex">' if hidden else '<link rel="canonical" href="%s%s">\n<meta property="og:url" content="%s%s">' % (SITE, meta['path'], SITE, meta['path']),
         'logo': logo, 'nav': nav, 'body': body, 'cta': '' if meta.get('cta') == 'no' else CTA,
-        'script': '<script src="/map.js" defer></script>' if 'id="map"' in body else '',
+        'script': ('<script src="/map.js" defer></script>\n' if 'id="map"' in body else '') + (TAG if REVIEW else ''),
     }.items():
         out = out.replace('{{%s}}' % key, value)
     out = re.sub(r'[ \t]*<!--.*?-->\n?', '', out, flags=re.S)  # notes stay in src/
@@ -43,6 +45,9 @@ for name, (meta, body) in pages.items():
     target.write_text(out)
     if not hidden:
         urls.append(SITE + path)
+signin = ROOT / 'public/signin/index.html'
+page = signin.read_text().replace(TAG + '\n', '')
+signin.write_text(page.replace('</body>', TAG + '\n</body>') if REVIEW else page)
 (ROOT / 'public/sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join('  <url><loc>%s</loc></url>\n' % u for u in sorted(urls, key=len)) + '</urlset>\n')
 (ROOT / 'public/robots.txt').write_text('User-agent: *\nAllow: /\n\nSitemap: %s/sitemap.xml\n' % SITE)
 print('Built', len(pages), 'pages')
