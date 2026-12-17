@@ -17,7 +17,7 @@
   var OUT = [['D',1010,60],['H',1010,238],['P',1010,612],['B',200,-400],['S',680,1200],['Q',190,1200]];
   var OUTH = [['L',1010,436],['C',380,-400],['R',350,1200]];
   var TOWN = { A:['Port Alden',-6,-40],D:['Fairmoor',-52,-26],F:['Millbrook',-122,-22],I:['Grayling',26,-18],
-               K:['Carrow',16,-18],N:['Elm Fork',-88,-16],P:['Stratton',-108,42],S:['Dunmere',-78,42] };
+               K:['Carrow',16,-18],N:['Elm Fork',-92,-18],P:['Stratton',-108,42],S:['Dunmere',-78,42] };
 
   // edge, position along it, town, name, tier, days since last visit, prescribers, where they send now
   var P = 'uses a rival', H = 'uses a hospital', X = 'in-house';
@@ -55,19 +55,19 @@
 
   // Wide screens: the county sits between the headline and the plan.
   // Narrow screens: it gets its own band, cropped closer.
-  var wide = matchMedia('(min-width: 1301px)');
+  var wide = matchMedia('(min-width: 1241px)');
   function frame() {
-    svg.setAttribute('viewBox', wide.matches ? '0 -100 600 960' : '84 24 600 780');
+    svg.setAttribute('viewBox', wide.matches ? '128 -110 100 950' : '96 40 560 720');
     svg.setAttribute('preserveAspectRatio', wide.matches ? 'xMinYMid meet' : 'xMidYMid meet');
   }
   wide.addEventListener('change', frame); frame();
 
   /* ---- the land and the roads ---- */
-  el('path', { d:'M170 -400C180 -260 160 -140 128 -60C92 20 78 70 96 128S140 214 108 262 72 344 104 402 168 470 146 540 178 640 168 700 150 800 176 860 190 1000 170 1200H2400V-400Z', fill:'#F0F3E8', stroke:'#A9CBD8', 'stroke-width':5 }, svg);
-  el('path', { d:'M478 96C520 84 560 130 548 172S500 206 482 176 448 108 478 96Z', fill:'#DCE9CD' }, svg);
-  el('path', { d:'M330 420C372 400 408 430 404 468S352 500 332 476 300 436 330 420Z', fill:'#DCE9CD' }, svg);
-  el('path', { d:'M646 300C720 280 790 330 770 372S668 388 650 356 616 310 646 300Z', fill:'#DCE9CD' }, svg);
-  el('path', { d:'M120 470C200 440 240 466 268 452S360 430 400 448 500 470 540 452 640 470 700 452 900 500 1400 470', fill:'none', stroke:'#CBE1EA', 'stroke-width':11, 'stroke-linecap':'round' }, svg);
+  el('path', { d:'M170 -400C180 -260 160 -140 128 -60C92 20 78 70 96 128S140 214 108 262 72 344 104 402 168 470 146 540 178 640 168 700 150 800 176 860 190 1000 170 1200H2400V-400Z', fill:'#EEF2EC', stroke:'#C3D3CF', 'stroke-width':5 }, svg);
+  el('path', { d:'M478 96C520 84 560 130 548 172S500 206 482 176 448 108 478 96Z', fill:'#DDEADF' }, svg);
+  el('path', { d:'M330 420C372 400 408 430 404 468S352 500 332 476 300 436 330 420Z', fill:'#DDEADF' }, svg);
+  el('path', { d:'M646 300C720 280 790 330 770 372S668 388 650 356 616 310 646 300Z', fill:'#DDEADF' }, svg);
+  el('path', { d:'M120 470C200 440 240 466 268 452S360 430 400 448 500 470 540 452 640 470 700 452 900 500 1400 470', fill:'none', stroke:'#DCE7E5', 'stroke-width':11, 'stroke-linecap':'round' }, svg);
 
   var small = [], big = [];
   E.forEach(function (e) { (HWY.indexOf(e) < 0 ? small : big).push(line([N[e[0]], N[e[1]]])); });
@@ -75,7 +75,7 @@
   OUTH.forEach(function (o) { big.push(line([N[o[0]], [o[1], o[2]], [o[1] + 1400, o[2]]].slice(0, o[1] > 1000 ? 3 : 2))); });
   var rd = { fill:'none', 'stroke-linecap':'round', 'stroke-linejoin':'round' };
   function road(d, color, w) { el('path', Object.assign({ d:d.join(''), stroke:color, 'stroke-width':w }, rd), svg); }
-  road(small, '#CAD3C4', 9); road(big, '#DDB04A', 12); road(small, '#FFFFFF', 6); road(big, '#FFE08F', 8);
+  road(small, '#D3DBD4', 9); road(big, '#BAC6BC', 12); road(small, '#FFFFFF', 6); road(big, '#FFFFFF', 8);
 
   var gPast = el('g', {}, svg), gOff = el('g', {}, svg), gRoute = el('g', {}, svg), gTown = el('g', {}, svg), gPins = el('g', {}, svg);
   for (var k in TOWN) el('text', { x:N[k][0] + TOWN[k][1], y:N[k][1] + TOWN[k][2], 'class':'town' }, gTown).textContent = TOWN[k][0];
@@ -148,7 +148,7 @@
   var $ = function (id) { return document.getElementById(id); };
   function why(o) {
     var over = o.days - CAD[o.tier];
-    return TRADES[trade].tier[o.tier] + ', ' + (over > 0 ? over + (over === 1 ? ' day' : ' days') + ' overdue' : over === 0 ? 'due today' : 'due in ' + -over + (over === -1 ? ' day' : ' days')) +
+    return TRADES[trade].tier[o.tier] + ', ' + (over > 0 ? over + (over === 1 ? ' day' : ' days') + ' late' : over === 0 ? 'due today' : 'due in ' + -over + (over === -1 ? ' day' : ' days')) +
       ', ' + reason(o);
   }
   // The same map in each business's own words.
@@ -169,9 +169,36 @@
     var r = TRADES[trade].why[[P, H, X].indexOf(o.to)];
     return r[OFF.indexOf(o) % r.length];
   }
-  function hot(i, on) {
-    $('plist').children[i].classList.toggle('hot', on);
-    gPins.children[i].classList.toggle('hot', on);
+  /* The rep's list. The stop they are driving to is open, with a check-in. */
+  var at_ = 0;
+  function node(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text) n.textContent = text;
+    return n;
+  }
+  function list(focus) {
+    var ol = $('plist'); ol.textContent = '';
+    cur.seq.forEach(function (o, i) {
+      var li = node('li', i < at_ ? 'past' : i === at_ ? 'next' : ''), d = node('div');
+      li.append(node('b', '', i < at_ ? '\u2713' : String(i + 1)), d);
+      d.append(node('strong', '', label(o)), node('span', '', i < at_ ? 'Visited, at the address' : why(o)));
+      if (i === at_) {
+        var b = node('button', 'btn', "I'm here"); b.type = 'button';
+        b.setAttribute('aria-label', "I'm here, at " + label(o));
+        b.addEventListener('click', function () { at_++; list(true); });
+        li.append(b);
+        if (focus) setTimeout(function () { b.focus({ preventScroll:true }); }, 0);
+      }
+      ol.append(li);
+      gPins.children[i].setAttribute('class', 'pin' + (i < at_ ? ' past' : i === at_ ? ' next' : ''));
+      gPins.children[i].lastChild.textContent = i < at_ ? '\u2713' : i + 1;
+    });
+    if (at_ === cur.seq.length) {
+      $('pstat').textContent = 'All ' + at_ + ' visited';
+      $('pnext').className = 'btn';
+      if (focus) $('pnext').focus({ preventScroll:true });
+    } else $('pnext').className = 'btn ghost';
   }
   function draw() {
     cur = plan(count);
@@ -190,16 +217,9 @@
     }
     cur.seq.forEach(function (o, i) {
       var g = el('g', { 'class':'pin', transform:'translate(' + o.x + ' ' + o.y + ')' }, gPins);
-      el('circle', { r:14.5 }, g); el('text', { y:6 }, g).textContent = i + 1;
-      var li = document.createElement('li'), b = document.createElement('b'), d = document.createElement('div'),
-          s = document.createElement('strong'), w = document.createElement('span');
-      b.textContent = i + 1; s.textContent = label(o); w.textContent = why(o);
-      d.append(s, w); li.append(b, d); $('plist').append(li);
-      [li, g].forEach(function (n) {
-        n.addEventListener('mouseenter', function () { hot(i, true); });
-        n.addEventListener('mouseleave', function () { hot(i, false); });
-      });
+      el('circle', { r:15 }, g); el('text', { y:5.5 }, g).textContent = i + 1;
     });
+    at_ = 0; list();
     $('pday').textContent = DAYS[day];
     $('pstat').textContent = count + ' stops, ' + Math.round(cur.d * UNITS_TO_MILES) + ' miles';
     $('pnext').textContent = day < 4 ? 'Plan ' + DAYS[day + 1] : 'Start over';
