@@ -45,9 +45,9 @@ for name, (meta, body) in pages.items():
     target.write_text(out)
     if not hidden:
         urls.append(SITE + path)
-signin = ROOT / 'public/signin/index.html'
-page = signin.read_text().replace(TAG + '\n', '')
-signin.write_text(page.replace('</body>', TAG + '\n</body>') if REVIEW else page)
+rows = [line.split('|') for line in (ROOT / 'src/customers.txt').read_text().splitlines() if '|' in line and not line.startswith('#')]
+customers = '\n'.join('      <li><a href="https://%s.routeboardapp.com/login">%s</a></li>' % (a.strip(), html.escape(n.strip())) for n, a in sorted(rows))
+(ROOT / 'public/signin/index.html').write_text((ROOT / 'src/signin.html').read_text().replace('{{customers}}', customers).replace('{{script}}', TAG if REVIEW else ''))
 (ROOT / 'public/sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join('  <url><loc>%s</loc></url>\n' % u for u in sorted(urls, key=len)) + '</urlset>\n')
 (ROOT / 'public/robots.txt').write_text('User-agent: *\nAllow: /\n\nSitemap: %s/sitemap.xml\n' % SITE)
 print('Built', len(pages), 'pages')

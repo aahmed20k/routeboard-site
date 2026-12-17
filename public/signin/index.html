@@ -12,17 +12,15 @@
 <body class="door">
 <header class="top wrap"><a class="logo" href="/" aria-label="Route Board home"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M6 18C6 10 22 18 22 10" stroke="#13201A" stroke-width="2.5" fill="none" stroke-dasharray="3 3"/><circle cx="6" cy="22" r="4" fill="#1F6B45"/><circle cx="22" cy="6" r="4" fill="#13201A"/></svg>Route Board</a></header>
 <main>
-  <form id="door" novalidate>
+  <div class="pick">
     <h1>Which company are you with?</h1>
-    <p id="hint">Type the company name you were given. We'll take you to its sign-in page.</p>
-    <label for="co">Company</label>
-    <div class="addr"><input id="co" name="company" type="text" autocapitalize="none" autocomplete="organization" spellcheck="false" aria-describedby="hint err" autofocus><span>.routeboardapp.com</span></div>
-    <p id="err" role="alert"></p>
-    <button class="btn" type="submit">Continue</button>
-    <p class="fine">Don't know it? Ask whoever set up your account.</p>
-  </form>
+    <p>Choose yours to go to its sign-in page.</p>
+    <ul>
+      <li><a href="https://vcwestchester.routeboardapp.com/login">VC West Chester</a></li>
+    </ul>
+    <p class="fine">Not listed? Ask whoever set up your account.</p>
+  </div>
 </main>
-<script src="/signin/signin.js" defer></script>
 <script src="/review.js" defer></script>
 </body>
 </html>

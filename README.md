@@ -3,8 +3,7 @@
 The public website for Route Board, at routeboardapp.com. The product itself lives
 in a separate repo. Each customer has its own address, NAME.routeboardapp.com.
 
-`public/signin/` asks which company a person is with and sends them to its address. It
-holds no list of customers, because anyone can read it.
+`/signin/` lists customers to click. The list is `src/customers.txt`, and anyone can see it.
 
 Plain HTML, CSS and JavaScript. Each tab is its own page.
 
