@@ -7,7 +7,7 @@ Run it after changing anything in src/, then commit public/ too:
 import html, pathlib
 
 SITE = 'https://routeboardapp.com'
-ORDER = ['made-to-fit', 'reps-day', 'for-owners', 'pricing', 'questions']
+ORDER = ['made-to-fit', 'reps-day', 'for-owners', 'pricing', 'questions', 'about']
 ROOT = pathlib.Path(__file__).parent
 CTA = '''<section class="contact"><div class="wrap">
   <h2>Tell us how you sell</h2>
