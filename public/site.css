@@ -164,3 +164,20 @@ footer{padding:30px var(--edge);display:flex;justify-content:space-between;font-
   .three,.steps{grid-template-columns:1fr;gap:30px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+/* Sign in: pick your company */
+.door{background:var(--water);min-height:100vh;min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr);place-items:center;padding:100px 24px 60px}
+.door main{width:100%;max-width:520px}
+.door form{background:#fff;border-radius:14px;padding:36px 34px 26px}
+.door h1{font-size:34px}
+.door form p{margin-top:12px;color:var(--soft)}
+.door label{display:block;font-weight:700;margin:26px 0 6px}
+.addr{display:flex;align-items:center;border:2px solid #8FA1B0;border-radius:8px;overflow:hidden}
+.addr:focus-within{border-color:var(--route)}
+.addr input{flex:1;min-width:0;border:0;outline:0;background:none;color:var(--ink);font:600 19px Overpass,system-ui,sans-serif;padding:15px 4px 11px 14px}
+.addr span{color:var(--soft);padding:4px 14px 0 0}
+.door #err{color:#A3200D;font-weight:600;min-height:28px;margin:8px 0}
+.door .btn{width:100%;text-align:center}
+.door .btn:disabled{background:var(--soft);cursor:default}
+.door .fine{margin-top:16px}
+@media(max-width:480px){.door form{padding:28px 22px 20px}.door h1{font-size:30px}.addr span{font-size:15px;padding-right:10px}.addr input{font-size:17px;padding-left:12px}}

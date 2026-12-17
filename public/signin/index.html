@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in to Route Board</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#CBE1EA">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/site.css">
+</head>
+<body class="door">
+<header class="top"><a class="logo" href="/" aria-label="Route Board home">Route<i></i>Board</a></header>
+<main>
+  <form id="door" novalidate>
+    <h1>Which company are you with?</h1>
+    <p id="hint">Type the company name you were given. We'll take you to its sign-in page.</p>
+    <label for="co">Company</label>
+    <div class="addr"><input id="co" name="company" type="text" autocapitalize="none" autocomplete="organization" spellcheck="false" aria-describedby="hint err" autofocus><span>.routeboardapp.com</span></div>
+    <p id="err" role="alert"></p>
+    <button class="btn" type="submit">Continue</button>
+    <p class="fine">Don't know it? Ask whoever set up your account.</p>
+  </form>
+</main>
+<script src="/signin/signin.js" defer></script>
+</body>
+</html>
