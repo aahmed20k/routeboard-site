@@ -53,21 +53,15 @@
   var pt = function (p) { return p[0].toFixed(1) + ' ' + p[1].toFixed(1); };
   var line = function (ps) { return 'M' + ps.map(pt).join('L'); };
 
-  // Wide screens: the county sits between the headline and the plan.
-  // Narrow screens: it gets its own band, cropped closer.
-  var wide = matchMedia('(min-width: 1241px)');
-  function frame() {
-    svg.setAttribute('viewBox', wide.matches ? '128 -110 100 950' : '96 40 560 720');
-    svg.setAttribute('preserveAspectRatio', wide.matches ? 'xMinYMid meet' : 'xMidYMid meet');
-  }
-  wide.addEventListener('change', frame); frame();
+  svg.setAttribute('viewBox', '100 34 560 716');
+  svg.setAttribute('preserveAspectRatio', 'xMidYMid meet');
 
   /* ---- the land and the roads ---- */
-  el('path', { d:'M170 -400C180 -260 160 -140 128 -60C92 20 78 70 96 128S140 214 108 262 72 344 104 402 168 470 146 540 178 640 168 700 150 800 176 860 190 1000 170 1200H2400V-400Z', fill:'#EEF2EC', stroke:'#C3D3CF', 'stroke-width':5 }, svg);
-  el('path', { d:'M478 96C520 84 560 130 548 172S500 206 482 176 448 108 478 96Z', fill:'#DDEADF' }, svg);
-  el('path', { d:'M330 420C372 400 408 430 404 468S352 500 332 476 300 436 330 420Z', fill:'#DDEADF' }, svg);
-  el('path', { d:'M646 300C720 280 790 330 770 372S668 388 650 356 616 310 646 300Z', fill:'#DDEADF' }, svg);
-  el('path', { d:'M120 470C200 440 240 466 268 452S360 430 400 448 500 470 540 452 640 470 700 452 900 500 1400 470', fill:'none', stroke:'#DCE7E5', 'stroke-width':11, 'stroke-linecap':'round' }, svg);
+  el('path', { d:'M170 -400C180 -260 160 -140 128 -60C92 20 78 70 96 128S140 214 108 262 72 344 104 402 168 470 146 540 178 640 168 700 150 800 176 860 190 1000 170 1200H2600V-400Z', fill:'#F3F5F9', stroke:'#BBD3F3', 'stroke-width':5 }, svg);
+  el('path', { d:'M478 96C520 84 560 130 548 172S500 206 482 176 448 108 478 96Z', fill:'#DFF0E4' }, svg);
+  el('path', { d:'M330 420C372 400 408 430 404 468S352 500 332 476 300 436 330 420Z', fill:'#DFF0E4' }, svg);
+  el('path', { d:'M646 300C720 280 790 330 770 372S668 388 650 356 616 310 646 300Z', fill:'#DFF0E4' }, svg);
+  el('path', { d:'M120 470C200 440 240 466 268 452S360 430 400 448 500 470 540 452 640 470 700 452 900 500 1400 470', fill:'none', stroke:'#D6E6FB', 'stroke-width':11, 'stroke-linecap':'round' }, svg);
 
   var small = [], big = [];
   E.forEach(function (e) { (HWY.indexOf(e) < 0 ? small : big).push(line([N[e[0]], N[e[1]]])); });
@@ -75,7 +69,7 @@
   OUTH.forEach(function (o) { big.push(line([N[o[0]], [o[1], o[2]], [o[1] + 1400, o[2]]].slice(0, o[1] > 1000 ? 3 : 2))); });
   var rd = { fill:'none', 'stroke-linecap':'round', 'stroke-linejoin':'round' };
   function road(d, color, w) { el('path', Object.assign({ d:d.join(''), stroke:color, 'stroke-width':w }, rd), svg); }
-  road(small, '#D3DBD4', 9); road(big, '#BAC6BC', 12); road(small, '#FFFFFF', 6); road(big, '#FFFFFF', 8);
+  road(small, '#D8DFEB', 9); road(big, '#BFCADB', 12); road(small, '#FFFFFF', 6); road(big, '#FFFFFF', 8);
 
   var gPast = el('g', {}, svg), gOff = el('g', {}, svg), gRoute = el('g', {}, svg), gTown = el('g', {}, svg), gPins = el('g', {}, svg);
   for (var k in TOWN) el('text', { x:N[k][0] + TOWN[k][1], y:N[k][1] + TOWN[k][2], 'class':'town' }, gTown).textContent = TOWN[k][0];
@@ -153,11 +147,11 @@
   }
   // The same map in each business's own words.
   var TRADES = {
-    food: { tier:{ A:'Top', B:'Regular', C:'Small' }, why:[['orders down','new owner','wants samples'], ['new menu'], ['no order yet']],
-            kinds:['Bistro','Market','Cafe','Grill','Bakery','Deli','Kitchen','Pizza'] },
-    build:{ tier:{ A:'Gold', B:'Silver', C:'Bronze' }, why:[['open quote','price request','big job soon'], ['new project'], ['no account yet']],
-            kinds:['Roofing','Builders','Hardware','Remodeling','Electric','Plumbing','Lumber','Cabinets'] },
-    med:  { tier:{ A:'Tier A', B:'Tier B', C:'Tier C' }, why:[['uses a rival','new doctor','two suppliers'], ['uses a hospital'], ['in-house']] }
+    rx:   { tier:{ A:'Tier A', B:'Tier B', C:'Tier C' }, why:[['uses a rival','new doctor','two suppliers'], ['uses a hospital'], ['in-house']] },
+    med:  { tier:{ A:'Key', B:'Active', C:'New' }, why:[['reorder due','trial ending','wants samples'], ['new manager'], ['no order yet']],
+            kinds:['Family Clinic','Dental','Urgent Care','Surgery Center','Eye Care','Pediatrics','Physical Therapy','Care Home'] },
+    home: { tier:{ A:'Gold', B:'Silver', C:'Bronze' }, why:[['open quote','storm damage','asked for a bid'], ['new manager'], ['no job yet']],
+            kinds:['Apartments','Builders','Realty','Storage','Condos','Insurance','Property Care','Hotel'] }
   };
   var trade = $('trade').value;
   var KIND = / (Neurology|Allergy|GI|Pulmonary|Rheumatology|Immunology|Infectious Disease|Family Medicine)$/;
@@ -194,6 +188,9 @@
       gPins.children[i].setAttribute('class', 'pin' + (i < at_ ? ' past' : i === at_ ? ' next' : ''));
       gPins.children[i].lastChild.textContent = i < at_ ? '\u2713' : i + 1;
     });
+    $('fplan').textContent = cur.seq.length; $('fdone').textContent = at_;
+    $('fmiles').textContent = Math.round(cur.d * UNITS_TO_MILES);
+    $('last').textContent = at_ ? 'Latest visit: ' + label(cur.seq[at_ - 1]) : 'Nobody visited yet today';
     if (at_ === cur.seq.length) {
       $('pstat').textContent = 'All ' + at_ + ' visited';
       $('pnext').className = 'btn';

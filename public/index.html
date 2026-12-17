@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Route Board: a routing app built around how you sell</title>
 <meta name="description" content="Route Board plans your sales reps' days and records every visit. We fit it to your customers, your rules and your words, whatever you sell.">
-<meta name="theme-color" content="#F6F7F4">
+<meta name="theme-color" content="#EDF3FF">
 <meta property="og:title" content="Route Board">
 <meta property="og:description" content="A routing app built around how you sell.">
 <meta property="og:type" content="website">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/site.css">
 </head>
 <body>
@@ -31,7 +31,7 @@
 
 <main id="main">
 
-<section class="hero wrap" aria-label="Introduction">
+<section class="hero" aria-label="Introduction"><div class="wrap">
   <div class="pitch">
     <h1>A routing app built around how you sell.</h1>
     <p>Route Board plans your reps' days and records every visit. We fit it to your customers, your rules and your words, whatever you sell.</p>
@@ -39,19 +39,24 @@
   </div>
 
   <div class="stage">
+  <div class="board">
+    <div class="bhead"><h2>What the owner sees</h2><p id="last">Nobody visited yet today</p></div>
+    <dl class="figs"><div><dd id="fplan">5</dd><dt>stops planned</dt></div><div><dd id="fdone">0</dd><dt>visited so far</dt></div><div><dd id="fmiles">27</dd><dt>miles on the route</dt></div></dl>
   <div class="mapwrap">
     <svg id="map" role="img" aria-label="Map of a made-up county with the planned route drawn between customers"></svg>
   </div>
 
+  </div>
+  <div class="rep"><h2>What the rep sees</h2>
   <div class="phone"><div class="planner" id="planner">
     <label class="trade">Show it for
       <select id="trade">
-        <option value="food">a food wholesaler</option>
-        <option value="build">a building supplier</option>
+        <option value="rx">an infusion pharmacy</option>
         <option value="med">a medical sales team</option>
+        <option value="home">a home services company</option>
       </select>
     </label>
-    <div class="phead"><h2 id="pday">Monday</h2><p id="pstat" aria-live="polite"></p></div>
+    <div class="phead"><h3 id="pday">Monday</h3><p id="pstat" aria-live="polite"></p></div>
     <ol id="plist"></ol>
     <div class="pfoot">
       <button class="btn ghost" id="pnext" type="button">Plan Tuesday</button>
@@ -63,10 +68,10 @@
       </fieldset>
     </div>
     <noscript><p>Turn on JavaScript to see a sample day planned.</p></noscript>
-  </div></div>
-  <p class="fine">Try it: check in at each stop, or plan the next day. Everything here is made up.</p>
+  </div></div></div>
+  <p class="fine">Try it: tap “I'm here” and watch the owner's side change. Everything here is made up.</p>
   </div>
-</section>
+</div></section>
 
 <section class="strip">
   <div class="wrap three">
@@ -105,25 +110,25 @@
       <time>8:02</time>
       <div><h3>The route is ready</h3>
       <p>Stops are grouped so the rep works one area instead of crossing the county twice. Booked appointments keep their times.</p></div>
-      <div class="bit"><strong>Millbrook Hardware</strong><span>Top account, 11 days late</span><span>Asked about spring pricing last time</span><span class="act">Start driving here</span></div>
+      <div class="bit"><strong>Millbrook Family Clinic</strong><span>Top account, 11 days late</span><span>Asked for a price list last time</span><span class="act">Start driving here</span></div>
     </li>
     <li>
       <time>8:31</time>
       <div><h3>They check in at the door</h3>
       <p>The phone's location is compared with the customer's address. A check-in with no location still counts, but it is marked so nobody mistakes it for a confirmed one.</p></div>
-      <div class="bit"><strong class="ok">Arrived, 32 m from the address</strong><span>Ask for Renee at the counter</span><span>Best time is before 10</span></div>
+      <div class="bit"><strong class="ok">Arrived, 32 m from the address</strong><span>Ask for Renee at the front desk</span><span>Best time is before 10</span></div>
     </li>
     <li>
       <time>8:54</time>
       <div><h3>They answer your questions in the car</h3>
       <p>Who they met, how it went, what they couldn't answer and what happens next. It takes about as long as finding the keys.</p></div>
-      <div class="bit"><span>Who did you get in front of?</span><span class="picks"><b>Owner</b><b class="on">Buyer</b><b>Front counter</b><b>Nobody</b></span></div>
+      <div class="bit"><span>Who did you get in front of?</span><span class="picks"><b>Doctor</b><b class="on">Office manager</b><b>Front desk</b><b>Nobody</b></span></div>
     </li>
     <li>
       <time>10:40</time>
       <div><h3>The day changes and the route keeps up</h3>
-      <p>If the buyer is only in from one to two, the stop goes back on today's list with that time and a note. Nothing is lost and it doesn't count against the rep.</p></div>
-      <div class="bit"><strong>Carrow Kitchens</strong><span class="act quiet">Come back at 1:00 pm</span></div>
+      <p>If the right person is only in from one to two, the stop goes back on today's list with that time and a note. Nothing is lost and it doesn't count against the rep.</p></div>
+      <div class="bit"><strong>Carrow Builders</strong><span class="act quiet">Come back at 1:00 pm</span></div>
     </li>
   </ol>
 </div></section>
@@ -138,10 +143,10 @@
       <caption>Sample visit log</caption>
       <thead><tr><th scope="col">Time</th><th scope="col">Customer</th><th scope="col">Met</th><th scope="col">Check-in</th><th scope="col">Next step</th></tr></thead>
       <tbody>
-        <tr><td>8:31</td><td>Millbrook Hardware</td><td>Buyer</td><td class="ok">At the address, 32 m</td><td>Send the spring price list</td></tr>
-        <tr><td>9:20</td><td>Mill Street Market</td><td>Owner</td><td class="ok">At the address, 18 m</td><td>Back in two weeks</td></tr>
-        <tr><td>10:05</td><td>Northgate Clinic</td><td>Nobody</td><td class="warn">No location recorded</td><td>Call to book a time</td></tr>
-        <tr><td>1:04</td><td>Carrow Kitchens</td><td>Manager</td><td class="ok">At the address, 41 m</td><td>Lunch on the 14th</td></tr>
+        <tr><td>8:31</td><td>Millbrook Family Clinic</td><td>Office manager</td><td class="ok">At the address, 32 m</td><td>Send the price list</td></tr>
+        <tr><td>9:20</td><td>Mill Street Apartments</td><td>Owner</td><td class="ok">At the address, 18 m</td><td>Back in two weeks</td></tr>
+        <tr><td>10:05</td><td>Northgate Eye Care</td><td>Nobody</td><td class="warn">No location recorded</td><td>Call to book a time</td></tr>
+        <tr><td>1:04</td><td>Carrow Builders</td><td>Manager</td><td class="ok">At the address, 41 m</td><td>Lunch on the 14th</td></tr>
       </tbody>
     </table>
   </div>
@@ -185,7 +190,7 @@
 <section class="faq wrap" id="questions">
   <h2>Questions</h2>
   <div>
-    <details><summary>What kinds of business is it for?</summary><p>Any business with people who visit customers in person: wholesalers, suppliers, medical sales, home services and more. If your reps drive to see people, we can fit it to you.</p></details>
+    <details><summary>What kinds of business is it for?</summary><p>Any business with people who visit customers in person: infusion and specialty pharmacies, medical sales teams, trades and home services, suppliers and more. If your reps drive to see people, we can fit it to you.</p></details>
     <details><summary>How custom is it?</summary><p>The core is already built and working: routes, check-ins, visit notes and reports. We shape the rules, wording and screens on top of it, so you don't pay for an app from zero or wait for one.</p></details>
     <details><summary>Where does the customer list come from?</summary><p>From you. We load the spreadsheet you already use, and your team can add or correct customers at any time.</p></details>
     <details><summary>Does the rep need a special phone?</summary><p>No. It runs in the browser on an iPhone or Android phone, and on a computer.</p></details>
@@ -193,13 +198,13 @@
   </div>
 </section>
 
-<section class="contact wrap" id="contact">
+<section class="contact" id="contact"><div class="wrap">
   <h2>Tell us how you sell</h2>
   <p>Send us what you sell, your area and how many reps you have. We'll show you what your version could look like.</p>
   <!-- TODO before launch: replace this span with the real address, e.g.
        <a class="mail" href="mailto:NAME@DOMAIN">NAME@DOMAIN</a> -->
   <span class="mail todo">Email address goes here</span>
-</section>
+</div></section>
 
 </main>
 
