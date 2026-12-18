@@ -11,6 +11,8 @@ REVIEW = True  # edit mode on the test site. False takes it off every page; then
 ORDER = ['made-to-fit', 'reps-day', 'for-owners', 'questions', 'about']
 ROOT = pathlib.Path(__file__).parent
 TAG = '<script src="/review.js" defer></script>'
+# Visitor counts at routeboardapp.goatcounter.com. No cookies, no IP addresses kept. Empty string turns it off.
+STATS = '<script data-goatcounter="https://routeboardapp.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>\n'
 CTA = '''<section class="contact"><div class="wrap">
   <h2>Tell us what you want built</h2>
   <p>We'll show you a demo and send you a quote.</p>
@@ -35,7 +37,7 @@ for name, (meta, body) in pages.items():
         'title': html.escape(meta['title']), 'description': html.escape(meta['description']),
         'robots': '<meta name="robots" content="noindex">' if hidden else '<link rel="canonical" href="%s%s">\n<meta property="og:url" content="%s%s">' % (SITE, meta['path'], SITE, meta['path']),
         'logo': logo, 'nav': nav, 'body': body, 'cta': '' if meta.get('cta') == 'no' else CTA,
-        'script': ('<script src="/map.js" defer></script>\n' if 'id="map"' in body else '') + (TAG if REVIEW else ''),
+        'script': STATS + ('<script src="/map.js" defer></script>\n' if 'id="map"' in body else '') + (TAG if REVIEW else ''),
     }.items():
         out = out.replace('{{%s}}' % key, value)
     out = re.sub(r'[ \t]*<!--.*?-->\n?', '', out, flags=re.S)  # notes stay in src/
@@ -47,7 +49,7 @@ for name, (meta, body) in pages.items():
         urls.append(SITE + path)
 rows = [line.split('|') for line in (ROOT / 'src/customers.txt').read_text().splitlines() if '|' in line and not line.startswith('#')]
 customers = '\n'.join('      <li><a href="https://%s.routeboardapp.com/login">%s</a></li>' % (a.strip(), html.escape(n.strip())) for n, a in sorted(rows))
-(ROOT / 'public/signin/index.html').write_text((ROOT / 'src/signin.html').read_text().replace('{{customers}}', customers).replace('{{script}}', TAG if REVIEW else ''))
+(ROOT / 'public/signin/index.html').write_text((ROOT / 'src/signin.html').read_text().replace('{{customers}}', customers).replace('{{script}}', STATS + (TAG if REVIEW else '')))
 (ROOT / 'public/sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join('  <url><loc>%s</loc></url>\n' % u for u in sorted(urls, key=len)) + '</urlset>\n')
 (ROOT / 'public/robots.txt').write_text('User-agent: *\nAllow: /\n\nSitemap: %s/sitemap.xml\n' % SITE)
 print('Built', len(pages), 'pages')
