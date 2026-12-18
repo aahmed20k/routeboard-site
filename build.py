@@ -11,8 +11,10 @@ REVIEW = True  # edit mode on the test site. False takes it off every page; then
 ORDER = ['made-to-fit', 'reps-day', 'for-owners', 'questions', 'about']
 ROOT = pathlib.Path(__file__).parent
 TAG = '<script src="/review.js" defer></script>'
-# Visitor counts at routeboardapp.goatcounter.com. No cookies, no IP addresses kept. Empty string turns it off.
-STATS = '<script data-goatcounter="https://routeboardapp.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>\n'
+# Visitor counts at routeboardapp.goatcounter.com and cloud.umami.is. No cookies, no IP addresses kept.
+# Delete a line to drop that tool; empty string turns both off.
+STATS = ('<script data-goatcounter="https://routeboardapp.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>\n'
+         '<script defer src="https://cloud.umami.is/script.js" data-website-id="6d6a4da7-6e08-4b68-8121-b7963b06f651"></script>\n')
 CTA = '''<section class="contact"><div class="wrap">
   <h2>Tell us what you want built</h2>
   <p>We'll show you a demo and send you a quote.</p>
